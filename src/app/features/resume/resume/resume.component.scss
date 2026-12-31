@@ -1,0 +1,104 @@
+.resume-section {
+  position: relative;
+  z-index: 5;
+}
+
+.timeline-group-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--heading-color);
+  
+  .group-icon {
+    color: var(--primary-glow);
+    font-size: 1.35rem;
+    filter: drop-shadow(0 0 5px rgba(0, 242, 254, 0.4));
+  }
+}
+
+/* Timeline vertical track */
+.timeline-container {
+  position: relative;
+  padding-left: 2rem;
+  border-left: 2px solid var(--glass-border);
+  margin-left: 0.5rem;
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 2.5rem;
+  
+  &:last-child {
+    margin-bottom: 0;
+  }
+
+  .timeline-dot {
+    transform: scale(0);
+    opacity: 0;
+  }
+
+  &.is-revealed .timeline-dot {
+    transform: scale(1);
+    opacity: 1;
+  }
+  
+  &:hover {
+    .timeline-dot {
+      background: var(--secondary-glow);
+      box-shadow: 0 0 15px var(--secondary-glow);
+      transform: scale(1.3);
+    }
+    
+    .timeline-content {
+      border-color: var(--primary-glow);
+    }
+  }
+}
+
+/* Timeline dot connector */
+.timeline-dot {
+  position: absolute;
+  left: calc(-2rem - 7px);
+  top: 24px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--primary-glow);
+  border: 2px solid var(--bg-dark);
+  box-shadow: 0 0 8px var(--primary-glow);
+  z-index: 2;
+  transition: transform 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.4s ease;
+}
+
+
+.timeline-content {
+  border-radius: 16px;
+  transition: all 0.3s ease;
+}
+
+.timeline-year {
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  padding: 0.45rem 1rem;
+  border: 1px solid var(--glass-border);
+  border-radius: 30px;
+  color: var(--primary-glow);
+}
+
+.item-title {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--heading-color);
+}
+
+.item-institution {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.item-desc {
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}

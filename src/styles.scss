@@ -1,35 +1,372 @@
-// Custom.scss
-// Option A: Include all of Bootstrap
-
-// Include any default variable overrides here (though functions won't be available)
 @import "primeicons/primeicons.css";
 @import url("https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css");
 @import "../node_modules/bootstrap/scss/bootstrap";
-:root {
-  --primary: #0056FF;
-  --text-default: #000;
-  --font-base: 'Open Sans', sans-serif;
+
+:root, [data-theme="dark"] {
+  --primary-glow: #00f2fe;
+  --secondary-glow: #b600ff;
+  --accent-glow: #00ffc4;
+  --bg-dark: #030308;
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #cbd5e1;
+  --heading-color: #ffffff;
+  --glass-bg: rgba(255, 255, 255, 0.02);
+  --glass-border: rgba(255, 255, 255, 0.06);
+  --glass-shadow: rgba(0, 0, 0, 0.3);
+  --card-bg: rgba(255, 255, 255, 0.02);
+  --card-border: rgba(255, 255, 255, 0.06);
+  --card-hover-border: rgba(255, 255, 255, 0.12);
+  --nav-bg: rgba(3, 3, 8, 0.5);
+  --nav-scrolled-bg: rgba(3, 3, 8, 0.88);
+  --nav-dropdown-bg: rgba(5, 5, 12, 0.95);
+  --terminal-bg: rgba(0, 0, 0, 0.25);
+  --terminal-header-bg: rgba(255, 255, 255, 0.03);
+  --terminal-border: rgba(255, 255, 255, 0.08);
+  --input-bg: rgba(255, 255, 255, 0.015);
+  --input-border: rgba(255, 255, 255, 0.08);
+  --input-color: #ffffff;
+  --btn-secondary-bg: rgba(255, 255, 255, 0.02);
+  --btn-secondary-border: rgba(255, 255, 255, 0.1);
+  --btn-secondary-color: #ffffff;
+  --btn-secondary-hover-bg: rgba(255, 255, 255, 0.08);
+  --btn-neon-color: #ffffff;
+  --font-heading: 'Space Grotesk', sans-serif;
+  --font-body: 'Plus Jakarta Sans', sans-serif;
+  --blob-opacity: 0.12;
+  --blob-blend: screen;
 }
 
-// Then add additional custom code here
+[data-theme="light"] {
+  --primary-glow: #0284c7;
+  --secondary-glow: #8b5cf6;
+  --accent-glow: #0d9488;
+  --bg-dark: #f8fafc;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --heading-color: #0f172a;
+  --glass-bg: rgba(255, 255, 255, 0.75);
+  --glass-border: rgba(226, 232, 240, 0.8);
+  --glass-shadow: rgba(148, 163, 184, 0.12);
+  --card-bg: rgba(255, 255, 255, 0.85);
+  --card-border: rgba(226, 232, 240, 0.9);
+  --card-hover-border: rgba(2, 132, 199, 0.3);
+  --nav-bg: rgba(248, 250, 252, 0.75);
+  --nav-scrolled-bg: rgba(255, 255, 255, 0.94);
+  --nav-dropdown-bg: rgba(255, 255, 255, 0.98);
+  --terminal-bg: #0f172a;
+  --terminal-header-bg: #1e293b;
+  --terminal-border: rgba(51, 65, 85, 0.8);
+  --input-bg: #ffffff;
+  --input-border: rgba(203, 213, 225, 0.9);
+  --input-color: #0f172a;
+  --btn-secondary-bg: #ffffff;
+  --btn-secondary-border: rgba(203, 213, 225, 0.9);
+  --btn-secondary-color: #0f172a;
+  --btn-secondary-hover-bg: #f1f5f9;
+  --btn-neon-color: #ffffff;
+  --blob-opacity: 0.28;
+  --blob-blend: multiply;
+}
 
-// /* styles.scss */
-// html, body {
-//   margin: 0;
-//   padding: 0;
-//   overflow-x: hidden;
-//   box-sizing: border-box;
-// }
+/* Override Bootstrap text-muted utility */
+.text-muted {
+  color: var(--text-muted) !important;
+}
 
-// *, *::before, *::after {
-//   box-sizing: inherit;
-// }
+/* Override Bootstrap text-white utility to adapt to light/dark themes */
+.text-white {
+  color: var(--heading-color) !important;
+}
 
-// .container-fluid {
-//   scroll-behavior: smooth;
-//   scroll-snap-type: y mandatory;
-// }
+/* Global Reset & Base Styles */
+html, body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+  box-sizing: border-box;
+  background-color: var(--bg-dark);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  scroll-behavior: smooth;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
 
-// section {
-//   scroll-snap-align: start;
-// }
+*, *::before, *::after {
+  box-sizing: inherit;
+}
+
+/* Custom Cursor: Hide default OS pointer on fine-pointer desktop devices */
+@media (pointer: fine) {
+  body,
+  a,
+  button,
+  [role="button"],
+  input,
+  textarea,
+  select,
+  .cursor-pointer,
+  .btn,
+  .btn-neon,
+  .glass-card,
+  .branding-social-btn,
+  .mode-pill,
+  .palette-swatch-btn {
+    cursor: none !important;
+  }
+}
+
+
+section {
+  position: relative;
+  z-index: 3;
+  scroll-margin-top: 90px; /* Offset for floating sticky navbar */
+}
+
+/* Typography Customizations */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  color: var(--heading-color);
+  letter-spacing: -0.02em;
+  transition: color 0.4s ease;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-dark);
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, var(--primary-glow) 0%, var(--secondary-glow) 100%);
+  border-radius: 5px;
+  border: 2px solid var(--bg-dark);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, var(--primary-glow) 0%, var(--secondary-glow) 100%);
+  opacity: 0.8;
+}
+
+/* Utility styles */
+.text-gradient {
+  background: linear-gradient(135deg, var(--primary-glow) 0%, #0099ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-purple {
+  background: linear-gradient(135deg, var(--secondary-glow) 0%, #8000ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-green {
+  background: linear-gradient(135deg, var(--accent-glow) 0%, #00d28d 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glassmorphism Utility */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px 0 var(--glass-shadow);
+  transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+  overflow: hidden;
+}
+
+.glass-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--card-hover-border);
+  box-shadow: 0 12px 40px 0 rgba(0, 242, 254, 0.12);
+}
+
+/* Glowing buttons */
+.btn-neon {
+  background: linear-gradient(135deg, var(--primary-glow) 0%, var(--secondary-glow) 100%);
+  color: #ffffff;
+  border: 1px solid var(--primary-glow);
+  border-radius: 30px;
+  padding: 0.75rem 2rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 15px rgba(0, 242, 254, 0.15);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn-neon:hover {
+  background: linear-gradient(135deg, var(--primary-glow) 0%, var(--secondary-glow) 100%);
+  opacity: 0.9;
+  color: #ffffff;
+  box-shadow: 0 0 25px rgba(0, 242, 254, 0.3), 0 0 10px var(--secondary-glow);
+  transform: translateY(-2px);
+}
+
+.btn-neon:active {
+  transform: translateY(1px);
+}
+
+/* SVG Icon styles */
+.tech-icon {
+  fill: none;
+  stroke: var(--text-secondary);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 0.3s;
+}
+
+.glass-card:hover .tech-icon {
+  stroke: var(--primary-glow);
+}
+
+/* PrimeNG Panel Custom overrides */
+p-panel {
+  .p-panel {
+    background: var(--glass-bg) !important;
+    border: 1px solid var(--glass-border) !important;
+    border-radius: 12px !important;
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+    color: var(--text-primary) !important;
+    overflow: hidden;
+    transition: all 0.3s ease;
+
+    &:hover {
+      border-color: var(--primary-glow) !important;
+      box-shadow: 0 0 15px rgba(0, 242, 254, 0.15);
+      transform: translateY(-2px);
+    }
+  }
+
+  .p-panel-header {
+    background: transparent !important;
+    border: none !important;
+    color: var(--heading-color) !important;
+    padding: 1rem 1.25rem !important;
+    font-family: var(--font-heading) !important;
+    font-weight: 500 !important;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    i {
+      color: var(--primary-glow);
+      font-size: 1.25rem;
+    }
+  }
+
+  .p-panel-content {
+    background: transparent !important;
+    border: none !important;
+    color: var(--text-secondary) !important;
+    padding: 0 1.25rem 1rem 1.25rem !important;
+  }
+}
+
+/* ==========================================================================
+   Scroll-Driven Reveal System & Progress Bar (Angular Homepage Animations)
+   ========================================================================== */
+
+.global-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3.5px;
+  width: var(--scroll-progress, 0%);
+  background: linear-gradient(90deg, var(--primary-glow) 0%, var(--secondary-glow) 50%, var(--accent-glow) 100%);
+  box-shadow: 0 0 14px var(--primary-glow), 0 0 7px var(--secondary-glow);
+  z-index: 99999;
+  pointer-events: none;
+  transition: width 0.08s ease-out;
+}
+
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(42px);
+  filter: blur(4px);
+  transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.85s cubic-bezier(0.16, 1, 0.3, 1),
+              filter 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform, filter;
+
+  &.is-revealed {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+    filter: blur(0) !important;
+  }
+
+  &.reveal-from-left {
+    transform: translateX(-50px);
+    &.is-revealed {
+      transform: translateX(0) !important;
+    }
+  }
+
+  &.reveal-from-right {
+    transform: translateX(50px);
+    &.is-revealed {
+      transform: translateX(0) !important;
+    }
+  }
+
+  &.reveal-zoom {
+    transform: scale(0.85);
+    &.is-revealed {
+      transform: scale(1) !important;
+    }
+  }
+
+  &.reveal-fade {
+    transform: none;
+  }
+}
+
+/* Stagger Delays */
+.reveal-delay-100 { transition-delay: 100ms; }
+.reveal-delay-200 { transition-delay: 200ms; }
+.reveal-delay-300 { transition-delay: 300ms; }
+.reveal-delay-400 { transition-delay: 400ms; }
+.reveal-delay-500 { transition-delay: 500ms; }
+.reveal-delay-600 { transition-delay: 600ms; }
+.reveal-delay-700 { transition-delay: 700ms; }
+
+/* Section Header Animated Underline */
+.section-title-wrap {
+  position: relative;
+  display: inline-block;
+
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: -6px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary-glow) 0%, var(--secondary-glow) 100%);
+    border-radius: 3px;
+    transition: width 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.3s;
+    box-shadow: 0 0 10px var(--primary-glow);
+  }
+
+  &.is-revealed::after {
+    width: 80px;
+  }
+}
+
