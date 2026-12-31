@@ -4,7 +4,7 @@
     <!-- About Me Grid -->
     <div class="row align-items-center g-5 mb-5">
       <!-- Left column: Profile image frame -->
-      <div class="col-lg-5 text-center">
+      <div class="col-lg-5 text-center scroll-reveal reveal-zoom">
         <div class="avatar-frame-container mx-auto">
           <div class="avatar-glow"></div>
           <div class="avatar-frame">
@@ -14,7 +14,7 @@
       </div>
       
       <!-- Right column: Text content -->
-      <div class="col-lg-7">
+      <div class="col-lg-7 scroll-reveal reveal-from-right reveal-delay-200">
         <div class="section-tag mb-2">My Biography</div>
         <h2 class="section-title fw-bold mb-3">
           About <span class="text-gradient">Me</span>
@@ -31,14 +31,18 @@
 
     <!-- Skills Section -->
     <div class="skills-block mt-5 pt-4">
-      <div class="text-center mb-5">
+      <div class="text-center mb-5 scroll-reveal">
         <div class="section-tag">ABILITIES</div>
         <h2 class="section-title">Technical <span class="text-gradient">Skills</span></h2>
       </div>
 
       <!-- Categories Columns -->
       <div class="row g-4">
-        <div class="col-lg-4" *ngFor="let cat of categories">
+        <div 
+          class="col-lg-4 scroll-reveal" 
+          *ngFor="let cat of categories; let i = index"
+          [ngClass]="i === 0 ? 'reveal-delay-100' : (i === 1 ? 'reveal-delay-200' : 'reveal-delay-300')"
+        >
           <div class="category-card glass-card h-100 p-4">
             <h3 class="category-title mb-4 pb-2 border-bottom-accent d-flex align-items-center justify-content-between">
               {{ cat }}
@@ -69,3 +73,4 @@
     </div>
   </div>
 </div>
+

@@ -1,8 +1,14 @@
 .hero-container {
   min-height: 90vh;
   padding-top: 8rem !important;
-  padding-bottom: 4rem !important;
+  padding-bottom: 5rem !important;
   position: relative;
+}
+
+.text-column {
+  transform: translateY(calc(var(--hero-scroll-progress, 0) * -35px));
+  opacity: calc(1 - var(--hero-scroll-progress, 0) * 0.75);
+  transition: transform 0.1s ease-out, opacity 0.1s ease-out;
 }
 
 /* Welcome Badge */
@@ -226,9 +232,74 @@
   }
 }
 
-/* Floating Status Card */
+.copy-btn {
+  background: transparent;
+  border: none;
+  padding: 2px 6px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s ease;
+
+  &:hover {
+    transform: scale(1.15);
+  }
+}
+
+/* Floating Status Card & 3D Stage */
 .visual-column {
   position: relative;
+  perspective: 1200px;
+  transform-style: preserve-3d;
+  transform: translateY(calc(var(--hero-scroll-progress, 0) * 30px));
+  transition: transform 0.1s ease-out;
+}
+
+.hero-glow-backdrop {
+  position: absolute;
+  top: 10%;
+  left: 10%;
+  width: 80%;
+  height: 80%;
+  background: radial-gradient(circle, rgba(0, 242, 254, 0.2) 0%, rgba(182, 0, 255, 0.15) 50%, transparent 70%);
+  filter: blur(60px);
+  z-index: 0;
+  pointer-events: none;
+  transform: scale(calc(1 + var(--hero-scroll-progress, 0) * 0.25));
+  transition: transform 0.2s ease-out;
+}
+
+.floating-badge-top {
+  position: absolute;
+  top: -20px;
+  right: 15px;
+  padding: 0.5rem 1rem;
+  border-radius: 20px;
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(0, 242, 254, 0.3);
+  box-shadow: 0 8px 25px var(--glass-shadow);
+  z-index: 3;
+  animation: floating 5s infinite ease-in-out reverse;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--heading-color);
+
+  @media (max-width: 991.98px) {
+    display: none !important;
+  }
+
+  .pulse-dot {
+    width: 8px;
+    height: 8px;
+    background-color: #10b981;
+    border-radius: 50%;
+    display: inline-block;
+    box-shadow: 0 0 8px #10b981;
+    animation: pulse 1.5s infinite alternate;
+  }
 }
 
 .floating-tech-card {
@@ -243,7 +314,9 @@
   border: 1px solid var(--primary-glow);
   box-shadow: 0 10px 30px var(--glass-shadow);
   animation: floating 4s infinite ease-in-out;
+  transform: translateY(calc(var(--hero-scroll-progress, 0) * -25px));
   max-width: 260px;
+  z-index: 3;
 
   @media (max-width: 991.98px) {
     position: static;
@@ -277,6 +350,80 @@
   }
 }
 
+/* Hero Scroll Down Indicator */
+.hero-scroll-indicator {
+  position: absolute;
+  bottom: 25px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  z-index: 10;
+  opacity: calc(1 - var(--hero-scroll-progress, 0) * 4);
+  transition: opacity 0.25s ease;
+
+  .scroll-text {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+  }
+
+  .mouse-icon {
+    width: 22px;
+    height: 36px;
+    border: 2px solid var(--primary-glow);
+    border-radius: 20px;
+    display: flex;
+    justify-content: center;
+    padding-top: 6px;
+    box-shadow: 0 0 12px rgba(0, 242, 254, 0.3);
+
+    .wheel-dot {
+      width: 4px;
+      height: 8px;
+      background: var(--primary-glow);
+      border-radius: 2px;
+      animation: mouse-scroll 1.6s infinite ease-in-out;
+      box-shadow: 0 0 6px var(--primary-glow);
+    }
+  }
+
+  .scroll-arrow {
+    font-size: 0.75rem;
+    color: var(--primary-glow);
+    animation: chevron-bounce 1.6s infinite ease-in-out;
+  }
+
+  &:hover {
+    .mouse-icon {
+      border-color: var(--secondary-glow);
+      box-shadow: 0 0 16px rgba(182, 0, 255, 0.5);
+    }
+    .wheel-dot {
+      background: var(--secondary-glow);
+    }
+    .scroll-arrow {
+      color: var(--secondary-glow);
+    }
+  }
+}
+
+@keyframes mouse-scroll {
+  0% { transform: translateY(0); opacity: 1; }
+  50% { transform: translateY(8px); opacity: 0.4; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes chevron-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(4px); }
+}
+
 /* Animations */
 @keyframes pulse {
   0% { transform: scale(0.9); box-shadow: 0 0 4px var(--primary-glow); }
@@ -293,3 +440,4 @@
   50% { transform: translateY(-8px) rotate(-1deg); }
   100% { transform: translateY(0px) rotate(0deg); }
 }
+

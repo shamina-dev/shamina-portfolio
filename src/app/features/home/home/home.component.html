@@ -71,8 +71,20 @@
       </div>
 
       <!-- Right Column: Interactive Code IDE Terminal -->
-      <div class="col-lg-6 visual-column">
-        <div class="terminal-card glass-card">
+      <div class="col-lg-6 visual-column" (mousemove)="onVisualMouseMove($event)" (mouseleave)="onVisualMouseLeave()">
+        <!-- Ambient Glowing Backdrop -->
+        <div class="hero-glow-backdrop"></div>
+
+        <!-- Floating Status Badge -->
+        <div class="floating-badge-top glass-card d-flex align-items-center gap-2">
+          <span class="pulse-dot"></span>
+          <span class="badge-text">Open to Opportunities</span>
+        </div>
+
+        <div 
+          class="terminal-card glass-card"
+          [style.transform]="'perspective(1000px) rotateX(' + tiltX + 'deg) rotateY(' + tiltY + 'deg)'"
+        >
           <!-- Terminal Header -->
           <div class="terminal-header d-flex align-items-center justify-content-between">
             <div class="window-controls d-flex gap-2">
@@ -82,7 +94,14 @@
             </div>
             <div class="window-title text-muted">developer.ts</div>
             <div class="window-action">
-              <i class="pi pi-copy text-muted"></i>
+              <button 
+                class="copy-btn" 
+                (click)="copyCode()" 
+                [attr.aria-label]="isCopied ? 'Code Copied' : 'Copy Code'"
+                [title]="isCopied ? 'Copied!' : 'Copy Code'"
+              >
+                <i class="pi" [ngClass]="isCopied ? 'pi-check text-success' : 'pi-copy text-muted'"></i>
+              </button>
             </div>
           </div>
           
@@ -122,4 +141,14 @@
       
     </div>
   </div>
+
+  <!-- Hero Scroll Down Indicator (Angular Homepage style) -->
+  <div class="hero-scroll-indicator" (click)="scrollToSection('skills', $event)" aria-label="Scroll to explore">
+    <span class="scroll-text">SCROLL TO EXPLORE</span>
+    <div class="mouse-icon">
+      <div class="wheel-dot"></div>
+    </div>
+    <i class="pi pi-chevron-down scroll-arrow"></i>
+  </div>
 </div>
+

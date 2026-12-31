@@ -56,9 +56,54 @@ export class HomeComponent implements OnInit, OnDestroy {
     }, typingSpeed);
   }
 
+  isCopied = false;
+  tiltX = 0;
+  tiltY = 0;
+
+  onVisualMouseMove(event: MouseEvent): void {
+    const target = event.currentTarget as HTMLElement;
+    if (!target) return;
+    const rect = target.getBoundingClientRect();
+    const x = event.clientX - rect.left;
+    const y = event.clientY - rect.top;
+    const centerX = rect.width / 2;
+    const centerY = rect.height / 2;
+
+    // Calculate rotation limits (-12deg to 12deg)
+    this.tiltY = ((x - centerX) / centerX) * 10;
+    this.tiltX = -((y - centerY) / centerY) * 10;
+  }
+
+  onVisualMouseLeave(): void {
+    this.tiltX = 0;
+    this.tiltY = 0;
+  }
+
+  copyCode(): void {
+    const code = `const developer = {
+  name: "Shamina Palansooriya",
+  role: "Software Engineer Intern",
+  status: "Undergraduate Student",
+  skills: ["Angular", "TypeScript", "HTML5/CSS3", "UI/UX", "IoT"],
+  passions: ["Clean Code", "Responsive UI", "Interactive Animations"],
+  hardWorker: true,
+  lovesCoffee: true
+};`;
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(code).then(() => {
+        this.isCopied = true;
+        setTimeout(() => (this.isCopied = false), 2000);
+      });
+    }
+  }
+
   scrollToContact(event: Event) {
+    this.scrollToSection('contact', event);
+  }
+
+  scrollToSection(sectionId: string, event: Event) {
     event.preventDefault();
-    const el = document.getElementById('contact');
+    const el = document.getElementById(sectionId);
     if (el) {
       const yOffset = -90;
       const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
@@ -66,3 +111,4 @@ export class HomeComponent implements OnInit, OnDestroy {
     }
   }
 }
+
